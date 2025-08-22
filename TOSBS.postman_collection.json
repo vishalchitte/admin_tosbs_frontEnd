@@ -1,0 +1,869 @@
+{
+	"info": {
+		"_postman_id": "f497381c-81ce-42ea-8351-c35e47eae80f",
+		"name": "TOSBS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "22835075"
+	},
+	"item": [
+		{
+			"name": "admin",
+			"item": [
+				{
+					"name": "group",
+					"item": [
+						{
+							"name": "create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdhZjhhMjM3OTJjMThlNTBlNzI3N2QwIiwiaWF0IjoxNzM5NTU3NDQ5fQ.x2BdGtDQNyE7F-XKPk2gfDozVcnfMdXF645HKzLm1pc"
+									}
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"group_name\": \"Tech Innovations\",\r\n    \"promoter_name\": \"John Doe\",\r\n    \"promoter_mobile\": \"9876543210\",\r\n    \"promoter_email\": \"johndoe@example.com\",\r\n    \"promoter_dob\": \"1990-05-15\",\r\n    \"promoter_address\": \"123, Silicon Valley, CA\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://tosbs.onrender.com/group/create"
+							},
+							"response": []
+						},
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQ2MjczOTUxfQ.8x9vMSXwLvzY6Oc_Yxi2b4AsFVW9VJOXRgR9I5bIyk0"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "https://backend.tosbs.com/group/get"
+							},
+							"response": []
+						},
+						{
+							"name": "update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTE3NTI5Nzk1MWJkNWNhMGM1OWIiLCJyb2xlIjoiY29tcGFueV9wcm9tb3RlciIsImFjY2VzcyI6eyJjb21wYW55SWQiOiI2N2JjNGY2YTI5Nzk1MWJkNWNhMGM1ODMifSwiaWF0IjoxNzQwNTgwMTU1LCJleHAiOjE3NDA2NjY1NTV9.BiFWi1C5mbM2yl79yEX7fJJU6rhWTmtN7pZ2dMg8OcU"
+									}
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"group_name\": \"New Group Name\",\r\n    \"promoter_name\": \"New Promoter Name\",\r\n    \"promoter_mobile\": \"9876543210\",\r\n    \"promoter_email\": \"newemail@example.com\",\r\n    \"promoter_dob\": \"1990-05-15\",\r\n    \"promoter_address\": \"New Promoter Address\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://tosbs.onrender.com/group/update/(groupId)/(companyId)"
+							},
+							"response": []
+						},
+						{
+							"name": "delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTE3NTI5Nzk1MWJkNWNhMGM1OWIiLCJyb2xlIjoiY29tcGFueV9wcm9tb3RlciIsImFjY2VzcyI6eyJjb21wYW55SWQiOiI2N2JjNGY2YTI5Nzk1MWJkNWNhMGM1ODMifSwiaWF0IjoxNzQwNTgwMTU1LCJleHAiOjE3NDA2NjY1NTV9.BiFWi1C5mbM2yl79yEX7fJJU6rhWTmtN7pZ2dMg8OcU"
+									}
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": "https://tosbs.onrender.com/group/delete/(groupId)/(companyId)"
+							},
+							"response": []
+						},
+						{
+							"name": "get-particular group",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "https://tosbs.onrender.com/group/get/:id",
+									"protocol": "https",
+									"host": [
+										"tosbs",
+										"onrender",
+										"com"
+									],
+									"path": [
+										"group",
+										"get",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "company",
+					"item": [
+						{
+							"name": "create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdhZjhhMjM3OTJjMThlNTBlNzI3N2QwIiwiaWF0IjoxNzM5NTU3NDQ5fQ.x2BdGtDQNyE7F-XKPk2gfDozVcnfMdXF645HKzLm1pc"
+									}
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"groupId\": \"67af8aca792c18e50e7277d9\",\r\n    \"company_name\": \"Info Tech Solutions Pvt Ltd\",\r\n    \"constitution\": \"Private Limited\",\r\n    \"panNumber\": \"ABCDE1234F\",\r\n    \"gstNumber\": \"22AAAAA0000A1Z5\",\r\n    \"address\": \"123 Street, City, State, Country\",\r\n    \"natureOfBusiness\": \"IT Services\",\r\n    \"businessHrsFrom\": \"09:00 AM\",\r\n    \"businessHrsTo\": \"06:00 PM\",\r\n    \"promoters\": [\r\n        {\r\n            \"promoter_name\": \"John Doe\",\r\n            \"promoter_mobile\": \"9876543210\",\r\n            \"promoter_email\": \"john@example.com\",\r\n            \"promoter_dob\": \"1990-05-12\",\r\n            \"promoter_address\": \"456 Lane, City, State\"\r\n        }\r\n    ],\r\n    \"finance\": [\r\n        {\r\n            \"financeHeadName\": \"Jane Doe\",\r\n            \"financeHeadMobile\": \"9876543211\"\r\n        }\r\n    ]\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://tosbs.onrender.com/company/create"
+							},
+							"response": []
+						},
+						{
+							"name": "get (company in a group)",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQ2MjczOTUxfQ.8x9vMSXwLvzY6Oc_Yxi2b4AsFVW9VJOXRgR9I5bIyk0"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "https://backend.tosbs.com/company/get/67da7ab3df05832e783137e9"
+							},
+							"response": []
+						},
+						{
+							"name": "get(particular company)",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdhZjhhMjM3OTJjMThlNTBlNzI3N2QwIiwiaWF0IjoxNzM5NTU3NDQ5fQ.x2BdGtDQNyE7F-XKPk2gfDozVcnfMdXF645HKzLm1pc"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "https://tosbs.onrender.com/company/get/67af8aca792c18e50e7277d9/67b046817f5f3609f6a9de8c"
+							},
+							"response": []
+						},
+						{
+							"name": "update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTE3NTI5Nzk1MWJkNWNhMGM1OWIiLCJyb2xlIjoiY29tcGFueV9wcm9tb3RlciIsImFjY2VzcyI6eyJjb21wYW55SWQiOiI2N2JjNGY2YTI5Nzk1MWJkNWNhMGM1ODMifSwiaWF0IjoxNzQwNTgwMTU1LCJleHAiOjE3NDA2NjY1NTV9.BiFWi1C5mbM2yl79yEX7fJJU6rhWTmtN7pZ2dMg8OcU"
+									}
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"company_name\": \"New Company Name\",\r\n  \"constitution\": \"Private Limited\",\r\n  \"panNumber\": \"ABCDE1234F\",\r\n  \"gstNumber\": \"22ABCDE1234F1Z5\",\r\n  \"address\": \"123 Business Street, City, Country\",\r\n  \"natureOfBusiness\": \"IT Services\",\r\n  \"businessHrsFrom\": \"09:00 AM\",\r\n  \"businessHrsTo\": \"06:00 PM\",\r\n  \"promoters\": [\r\n    {\r\n      \"promoter_name\": \"John Doe\",\r\n      \"promoter_mobile\": \"9876543210\",\r\n      \"promoter_email\": \"john.doe@example.com\",\r\n      \"promoter_dob\": \"1990-01-01\",\r\n      \"promoter_address\": \"456 Main Road, City\"\r\n    }\r\n  ],\r\n  \"finance\": [\r\n    {\r\n      \"financeHeadName\": \"Jane Smith\",\r\n      \"financeHeadMobile\": \"9876543211\"\r\n    }\r\n  ]\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://tosbs.onrender.com/company/update/(groupId)/(companyId)"
+							},
+							"response": []
+						},
+						{
+							"name": "delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTE3NTI5Nzk1MWJkNWNhMGM1OWIiLCJyb2xlIjoiY29tcGFueV9wcm9tb3RlciIsImFjY2VzcyI6eyJjb21wYW55SWQiOiI2N2JjNGY2YTI5Nzk1MWJkNWNhMGM1ODMifSwiaWF0IjoxNzQwNTgwMTU1LCJleHAiOjE3NDA2NjY1NTV9.BiFWi1C5mbM2yl79yEX7fJJU6rhWTmtN7pZ2dMg8OcU"
+									}
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": "https://tosbs.onrender.com/company/delete/(groupId)/(companyId)"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "predefined-folder",
+					"item": [
+						{
+							"name": "get- folders",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQ2MjczOTUxfQ.8x9vMSXwLvzY6Oc_Yxi2b4AsFVW9VJOXRgR9I5bIyk0"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "https://backend.tosbs.com/folder/get/67da7b17df05832e783137f6"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "file",
+					"item": [
+						{
+							"name": "upload",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQ0NzE4MjYyfQ.5cFYhLB14-C02wu_MDfjdJdKj-8lMdM-Kj5swr5-UzM"
+									}
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "folderId",
+											"value": "67d968d618e0e1f4accb7cc9",
+											"type": "text"
+										},
+										{
+											"key": "uploaded_by",
+											"value": "Tushar Sharma",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/pc/Downloads/flowchart.png"
+										},
+										{
+											"key": "document_name",
+											"value": "mern stack",
+											"type": "text"
+										},
+										{
+											"key": "document_type",
+											"value": "pdf",
+											"type": "text"
+										},
+										{
+											"key": "category",
+											"value": "test",
+											"type": "text"
+										},
+										{
+											"key": "period",
+											"value": "year",
+											"type": "text"
+										},
+										{
+											"key": "year",
+											"value": "2024-25",
+											"type": "text"
+										},
+										{
+											"key": "month",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "remarks",
+											"value": "NA",
+											"type": "text"
+										}
+									]
+								},
+								"url": "https://backend.tosbs.com/file/upload"
+							},
+							"response": []
+						},
+						{
+							"name": "get files in a particular folder",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQ0OTY5NDA4fQ.k4bYvb7L3vq5AJS8O6CRMcDhLfIXV4j37RrOKHdll5E"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "http://localhost:8080/file/get/67da7b18df05832e783137fd"
+							},
+							"response": []
+						},
+						{
+							"name": "delete",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": "https://tosbs.onrender.com/file/delete/67b05ce0c9ecf5eefc359368"
+							},
+							"response": []
+						},
+						{
+							"name": "update-filename",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQzNzUyODc2fQ.dka6DHHJkCjROeRj_YtEHJZA0VcWJVtGHnNhetpRC4I"
+									}
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"newFileName\":\"GST-Registration-Certificate.pdf\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://backend.tosbs.com/file/update/67d96cd618e0e1f4accb7d7e"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "updates",
+					"item": [
+						{
+							"name": "add",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQzNzUyODc2fQ.dka6DHHJkCjROeRj_YtEHJZA0VcWJVtGHnNhetpRC4I"
+									}
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "new event",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/pc/Downloads/flowchart.png"
+										},
+										{
+											"key": "url",
+											"value": "https://example.com",
+											"type": "text"
+										}
+									]
+								},
+								"url": "https://tosbs.onrender.com/updates/admin/add"
+							},
+							"response": []
+						},
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdhZjhhMjM3OTJjMThlNTBlNzI3N2QwIiwiaWF0IjoxNzQwNTc5ODg3fQ.7B7M-__An-RNC-mRRTF0zNNzIN2QI1LUKPOqUMoiu8w"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "https://tosbs.onrender.com/updates/admin/get"
+							},
+							"response": []
+						},
+						{
+							"name": "status-update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdhZjhhMjM3OTJjMThlNTBlNzI3N2QwIiwiaWF0IjoxNzQwNTc5ODg3fQ.7B7M-__An-RNC-mRRTF0zNNzIN2QI1LUKPOqUMoiu8w"
+									}
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"status\":\"approved\",//rejected\r\n    \"updateId\" : \"67bf23a95d69774ca52ed230\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://tosbs.onrender.com/updates/admin/status"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "push-tokens",
+					"item": [
+						{
+							"name": "get-tokens",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InR1c2hhcnNoYXJtYS53ZmFAZ21haWwuY29tIiwiY29uc3VsdGFudElkIjoiNjdkODYxNGE1YThmMzQ1ZmM1NzE4OTQ4IiwiaWF0IjoxNzQyMjMzOTk4fQ.lHHTUGiRtlL37imeoWNR8RdfeUtE_-C-9WhL14afE24"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "https://tosbs.onrender.com/push/get-tokens"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "login",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email_id\":\"tusharsharma@gmail.com\",\r\n    \"password\" :\"Tushar@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://backend.tosbs.com/admin/login"
+					},
+					"response": []
+				},
+				{
+					"name": "register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\" : \"Tushar\",\r\n    \"last_name\" : \"Sharma\",\r\n    \"email_id\" : \"tusharsharma@gmail.com\",\r\n    \"password\":\"Tushar@123\",\r\n    \"mobile\":8562800573,\r\n    \"role\":\"Admin\"//Admin, Data-Entry, RM\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://tosbs.onrender.com/admin/register"
+					},
+					"response": []
+				},
+				{
+					"name": "counts",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": "https://tosbs.onrender.com/admin/counts"
+					},
+					"response": []
+				},
+				{
+					"name": "all-profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQzNjYxMjAwfQ.eaDWBw_NmdoLkedB6coZFe6Xc481__1CkZq1tO7SByY"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "https://backend.tosbs.com/admin/all-profile"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "updates",
+					"item": [
+						{
+							"name": "add",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTg4MTI5Nzk1MWJkNWNhMGM1ZjAiLCJyb2xlIjoiZ3JvdXBfcHJvbW90ZXIiLCJhY2Nlc3MiOnsiZ3JvdXBJZCI6IjY3YmM0ZWZiMjk3OTUxYmQ1Y2EwYzU3YSJ9LCJpYXQiOjE3NDA1Nzk0OTAsImV4cCI6MTc0MDY2NTg5MH0.EBZJmFazrW2RXfGdAJRM6sJGtJkoZ54pKTN-TfACE9c"
+									}
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"groupId\": \"67bc4efb297951bd5ca0c57a\",\r\n  \"companyId\": \"67bc4f6a297951bd5ca0c583\",\r\n  \"promoters\": [\r\n    {\r\n      \"promoter_name\": \"John Doe\",\r\n      \"promoter_mobile\": \"9876543210\",\r\n      \"promoter_email\": \"john@example.com\",\r\n      \"promoter_dob\": \"1990-05-10\",\r\n      \"promoter_address\": \"123 Street, City\"\r\n    }\r\n  ]\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://tosbs.onrender.com/updates/user/add"
+							},
+							"response": []
+						},
+						{
+							"name": "get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTE3NTI5Nzk1MWJkNWNhMGM1OWIiLCJyb2xlIjoiY29tcGFueV9wcm9tb3RlciIsImFjY2VzcyI6eyJjb21wYW55SWQiOiI2N2JjNGY2YTI5Nzk1MWJkNWNhMGM1ODMifSwiaWF0IjoxNzQwNTgwMTU1LCJleHAiOjE3NDA2NjY1NTV9.BiFWi1C5mbM2yl79yEX7fJJU6rhWTmtN7pZ2dMg8OcU"
+									}
+								},
+								"method": "GET",
+								"header": [],
+								"url": "https://tosbs.onrender.com/updates/user/get"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "push-notification",
+					"item": [
+						{
+							"name": "register-token",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": {
+										"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InR1c2hhcnNoYXJtYS53ZmFAZ21haWwuY29tIiwiY29uc3VsdGFudElkIjoiNjdkODYxNGE1YThmMzQ1ZmM1NzE4OTQ4IiwiaWF0IjoxNzQyMjMzOTk4fQ.lHHTUGiRtlL37imeoWNR8RdfeUtE_-C-9WhL14afE24"
+									}
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"pushToken\":\"qwertyuio\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "https://tosbs.onrender.com/push/register-token"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "send-otp",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mobile\" : \"+918849898559\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://backend.tosbs.com/user/send-otp"
+					},
+					"response": []
+				},
+				{
+					"name": "verify-otp",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"mobile\":\"+917057409367\",\r\n    \"otp\" : \"102359\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://backend.tosbs.com/user/verify-otp"
+					},
+					"response": []
+				},
+				{
+					"name": "access",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2I0N2Y2ZjBiZmUwZjhiYjU2MmZjNmMiLCJyb2xlIjoiY29tcGFueV9wcm9tb3RlciIsImFjY2VzcyI6eyJjb21wYW55SWQiOiI2N2I0N2UzYzdlM2Y1MjkxNTJjMWEzODQifSwiaWF0IjoxNzM5ODgyMzczLCJleHAiOjE3Mzk5Njg3NzN9.VgmCICTmUSLpx4TxQq0hmoVi-Wa2hmtYaTQ1EVA8gm4"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "fada1cf6db844869b5da8d8e6854fda17b03ce15c7895aa10242db2b93e4f9d9",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": "https://tosbs.onrender.com/user/access"
+					},
+					"response": []
+				},
+				{
+					"name": "search",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2IzNzEyNTBiZjcyNzI2OGI1NDRhYTMiLCJyb2xlIjoiY29tcGFueV9wcm9tb3RlciIsImFjY2VzcyI6eyJjb21wYW55SWQiOiI2N2IwNDU1OTdmNWYzNjA5ZjZhOWRlNzYifSwiaWF0IjoxNzM5ODEzMTc5LCJleHAiOjE3Mzk4OTk1Nzl9.fIH9P__CUIlkUTjLm3Zh8am7RYlLRr74BOYMU-2Omjg"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "https://tosbs.onrender.com/user/search?searchKeyword=financial&year=2023",
+							"protocol": "https",
+							"host": [
+								"tosbs",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"user",
+								"search"
+							],
+							"query": [
+								{
+									"key": "searchKeyword",
+									"value": "financial"
+								},
+								{
+									"key": "year",
+									"value": "2023"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search-group",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTg4MTI5Nzk1MWJkNWNhMGM1ZjAiLCJyb2xlIjoiZ3JvdXBfcHJvbW90ZXIiLCJhY2Nlc3MiOnsiZ3JvdXBJZCI6IjY3YmM0ZWZiMjk3OTUxYmQ1Y2EwYzU3YSJ9LCJpYXQiOjE3NDA0OTY5MzAsImV4cCI6MTc0MDU4MzMzMH0.oIIAH2_4LQ8D88kSazBW4tU5u8jzMwszN1FUxCF8Gq4"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "https://tosbs.onrender.comuser/search-group?searchKeyword=test",
+							"protocol": "https",
+							"host": [
+								"tosbs",
+								"onrender",
+								"comuser"
+							],
+							"path": [
+								"search-group"
+							],
+							"query": [
+								{
+									"key": "searchKeyword",
+									"value": "test"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search-company",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTg4MTI5Nzk1MWJkNWNhMGM1ZjAiLCJyb2xlIjoiZ3JvdXBfcHJvbW90ZXIiLCJhY2Nlc3MiOnsiZ3JvdXBJZCI6IjY3YmM0ZWZiMjk3OTUxYmQ1Y2EwYzU3YSJ9LCJpYXQiOjE3NDA0OTY5MzAsImV4cCI6MTc0MDU4MzMzMH0.oIIAH2_4LQ8D88kSazBW4tU5u8jzMwszN1FUxCF8Gq4"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "https://tosbs.onrender.com/user/search-company?searchKeyword=company&groupId=67bc4efb297951bd5ca0c57a",
+							"protocol": "https",
+							"host": [
+								"tosbs",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"user",
+								"search-company"
+							],
+							"query": [
+								{
+									"key": "searchKeyword",
+									"value": "company"
+								},
+								{
+									"key": "groupId",
+									"value": "67bc4efb297951bd5ca0c57a"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search-folder",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTg4MTI5Nzk1MWJkNWNhMGM1ZjAiLCJyb2xlIjoiZ3JvdXBfcHJvbW90ZXIiLCJhY2Nlc3MiOnsiZ3JvdXBJZCI6IjY3YmM0ZWZiMjk3OTUxYmQ1Y2EwYzU3YSJ9LCJpYXQiOjE3NDA0OTY5MzAsImV4cCI6MTc0MDU4MzMzMH0.oIIAH2_4LQ8D88kSazBW4tU5u8jzMwszN1FUxCF8Gq4"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "https://tosbs.onrender.com/user/search-folder?searchKeyword=promoter&groupId=67bc4efb297951bd5ca0c57a&companyId=67bc4f6a297951bd5ca0c583",
+							"protocol": "https",
+							"host": [
+								"tosbs",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"user",
+								"search-folder"
+							],
+							"query": [
+								{
+									"key": "searchKeyword",
+									"value": "promoter"
+								},
+								{
+									"key": "groupId",
+									"value": "67bc4efb297951bd5ca0c57a"
+								},
+								{
+									"key": "companyId",
+									"value": "67bc4f6a297951bd5ca0c583"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "file-count",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2JjNTg4MTI5Nzk1MWJkNWNhMGM1ZjAiLCJyb2xlIjoiZ3JvdXBfcHJvbW90ZXIiLCJhY2Nlc3MiOnsiZ3JvdXBJZCI6IjY3YmM0ZWZiMjk3OTUxYmQ1Y2EwYzU3YSJ9LCJpYXQiOjE3NDA0OTY5MzAsImV4cCI6MTc0MDU4MzMzMH0.oIIAH2_4LQ8D88kSazBW4tU5u8jzMwszN1FUxCF8Gq4"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "https://tosbs.onrender.com/user/file-count"
+					},
+					"response": []
+				},
+				{
+					"name": "update-alternatename",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbF9pZCI6InR1c2hhcnNoYXJtYUBnbWFpbC5jb20iLCJhZG1pbklkIjoiNjdkYTNmOTE1ZjE2ZTgxNzA5YTQxZDU3IiwiaWF0IjoxNzQ0Mjc0MDUyfQ.j9xW-KesQRa9AIO_TMRUn6NjotVgW0TrM2kp-Mk9vtI"
+							}
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"alternateName\":\"new name\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://backend.tosbs.com/file/update-alternatename/67d968d618e0e1f4accb7cca"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
